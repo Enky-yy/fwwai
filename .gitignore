@@ -1,0 +1,99 @@
+# =============================================================================
+# fwwai .gitignore
+# =============================================================================
+
+# --- Rust ---
+target/
+Cargo.lock.old
+*.rs.bak
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# --- Virtual environments ---
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# --- Environment files ---
+.env
+.env.local
+.env.*.local
+
+# --- IDE ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
+/var/log/aifw/
+
+# --- Build artifacts ---
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# --- Temporary files ---
+/tmp/aifw_agent.sock
+*.tmp
+*.temp
+
+# --- OS ---
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# --- Test coverage ---
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# --- pyenv ---
+.python-version
+
+# --- pipenv ---
+Pipfile.lock
+
+# --- Editor configs ---
+*.code-workspace
+
+# --- Cargo specific ---
+/Cargo.toml.bak

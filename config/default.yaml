@@ -1,0 +1,35 @@
+llm:
+  provider: "nvidia"
+  model: "llama-3.1-nemotron-70b"
+  base_url: "https://integrate.api.nvidia.com/v1"
+  api_key_env: "NVIDIA_API_KEY"
+  temperature: 0.1
+  max_tokens: 512
+  timeout_secs: 30
+
+detection:
+  default_severity: "medium"
+  confidence_threshold: 0.8
+  enable_heuristics: true
+  enable_ml: false
+  enable_llm: true
+  geoip_enabled: true
+  geoip_db_path: null
+
+network:
+  interface: null
+  nfqueue_num: 1
+  egress_filtering: true
+  ingress_filtering: true
+
+safety:
+  fail_closed: true
+  circuit_breaker_threshold: 5
+  require_confirmation_critical: true
+  max_llm_calls_per_sec: 10
+  dry_run_default: true
+
+audit:
+  log_path: "/var/log/aifw/audit.log"
+  max_size_mb: 100
+  rotate: true
