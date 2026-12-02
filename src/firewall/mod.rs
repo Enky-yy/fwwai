@@ -120,7 +120,7 @@ impl FirewallEngine {
     pub async fn print_status() -> Result<()> {
         println!("=== AI Firewall Status ===");
         println!("NFQUEUE rules: active (check with: iptables -L -n -v)");
-        println!("Audit log: /var/log/aifw/audit.log");
+        println!("Audit log: /var/log/fwwai/audit.log");
         Ok(())
     }
 

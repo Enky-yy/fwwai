@@ -136,7 +136,7 @@ async fn execute_action(
             iptables::block_ip(
                 &features.src_ip,
                 Some(&format!(
-                    "AIFW block: {} (conf: {:.2})",
+                    "FWWAI block: {} (conf: {:.2})",
                     action.reason, action.confidence
                 )),
             )?;

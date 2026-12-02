@@ -30,6 +30,6 @@ safety:
   dry_run_default: true
 
 audit:
-  log_path: "/var/log/aifw/audit.log"
+  log_path: "/var/log/fwwai/audit.log"
   max_size_mb: 100
   rotate: true

@@ -19,9 +19,9 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
 )
-logger = logging.getLogger("aifw-agent")
+logger = logging.getLogger("fwwai-agent")
 
-SOCKET_PATH = "/tmp/aifw_agent.sock"
+SOCKET_PATH = "/tmp/fwwai_agent.sock"
 
 
 class AgentServer:

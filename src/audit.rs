@@ -85,7 +85,7 @@ pub fn log_event(
 }
 
 pub async fn print_logs(follow: bool, tail: usize) -> Result<()> {
-    let path = PathBuf::from("/var/log/aifw/audit.log");
+    let path = PathBuf::from("/var/log/fwwai/audit.log");
     if !path.exists() {
         println!("No audit log found at {:?}", path);
         return Ok(());

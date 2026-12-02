@@ -54,7 +54,7 @@ Thumbs.db
 
 # --- Logs ---
 *.log
-/var/log/aifw/
+/var/log/fwwai/
 
 # --- Build artifacts ---
 *.o
@@ -65,7 +65,7 @@ Thumbs.db
 *.exe
 
 # --- Temporary files ---
-/tmp/aifw_agent.sock
+/tmp/fwwai_agent.sock
 *.tmp
 *.temp
 

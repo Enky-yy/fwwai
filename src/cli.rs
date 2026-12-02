@@ -2,7 +2,7 @@ use clap::{Parser, Subcommand};
 use std::path::PathBuf;
 
 #[derive(Parser, Debug)]
-#[command(name = "aifw")]
+#[command(name = "fwwai")]
 #[command(author, about = "AI Firewall - LLM-powered threat detection and neutralization", long_about = None)]
 pub struct Cli {
     #[command(subcommand)]

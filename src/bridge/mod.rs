@@ -6,7 +6,7 @@ use std::path::PathBuf;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::UnixStream;
 
-const SOCKET_PATH: &str = "/tmp/aifw_agent.sock";
+const SOCKET_PATH: &str = "/tmp/fwwai_agent.sock";
 
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct LlmVerdict {

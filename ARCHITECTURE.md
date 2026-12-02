@@ -1,8 +1,8 @@
-# AIFW Architecture
+# FWWAI Architecture
 
 ## Overview
 
-AIFW is a dual-language AI firewall designed for Linux servers. The Rust core handles
+FWWAI is a dual-language AI firewall designed for Linux servers. The Rust core handles
 memory-safe packet capture, feature extraction, and iptables rule enforcement. The Python
 agent provides LLM-powered agentic threat classification via LangChain/LangGraph with NVIDIA
 Nemotron models.
@@ -10,7 +10,7 @@ Nemotron models.
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                         CLI CONTROL LAYER                                   │
-│  aifw start | stop | status | whitelist | blacklist | logs | tui | kill     │
+│  fwwai start | stop | status | whitelist | blacklist | logs | tui | kill     │
 │  config | audit                                                       │
 └──────────────────┬──────────────────────────────────────────────────────────┘
                    │
@@ -26,7 +26,7 @@ Nemotron models.
 │  │ (enforcement│  │ (Unix socket│  │ Scoring     │     │ Execution     │   │
 │  └─────────────┘  └─────────────┘  └─────────────┘     └─────────────────┘   │
 └──────────────────┬──────────────────────────────────────────────────────────┘
-                   │ (Unix Domain Socket: /tmp/aifw_agent.sock)
+                   │ (Unix Domain Socket: /tmp/fwwai_agent.sock)
 ┌──────────────────▼──────────────────────────────────────────────────────────┐
 │                    PYTHON AGENT (LangChain + LangGraph)                     │
 │  ┌─────────────────────────────────────────────────────────────────────┐    │
@@ -82,7 +82,7 @@ Nemotron models.
 5. **Ensemble Scoring**: Combine heuristic + LLM verdicts (40% heuristic, 60% LLM)
 6. **Guardrails**: Check for prompt injection, protected IPs/ports, confidence thresholds
 7. **Action Execution**: Apply iptables rules (allow, alert, block, rate-limit)
-8. **Audit Logging**: Write JSON-lines entry to `/var/log/aifw/audit.log`
+8. **Audit Logging**: Write JSON-lines entry to `/var/log/fwwai/audit.log`
 
 ## Severity Model
 

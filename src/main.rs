@@ -1,8 +1,8 @@
 mod cli;
 mod tui;
 
-use aifw::audit;
-use aifw::firewall;
+use fwwai::audit;
+use fwwai::firewall;
 use anyhow::Result;
 use clap::Parser;
 use tracing::info;
@@ -78,15 +78,15 @@ async fn main() -> Result<()> {
         cli::Commands::Config { subcommand } => {
             match subcommand {
                 cli::ConfigSubcommand::Set { key, value } => {
-                    aifw::config::set_config_value(&key, &value).await?;
+                    fwwai::config::set_config_value(&key, &value).await?;
                     println!("Set {} = {}", key, value);
                 }
                 cli::ConfigSubcommand::Get { key } => {
-                    let value = aifw::config::get_config_value(&key).await?;
+                    let value = fwwai::config::get_config_value(&key).await?;
                     println!("{} = {}", key, value);
                 }
                 cli::ConfigSubcommand::Show => {
-                    aifw::config::show_config().await?;
+                    fwwai::config::show_config().await?;
                 }
             }
         }
@@ -94,7 +94,7 @@ async fn main() -> Result<()> {
             use std::path::PathBuf;
             match subcommand {
                 cli::AuditSubcommand::Export { path } => {
-                    let source = PathBuf::from("/var/log/aifw/audit.log");
+                    let source = PathBuf::from("/var/log/fwwai/audit.log");
                     if source.exists() {
                         std::fs::copy(&source, &path)?;
                         println!("Audit log exported to {:?}", path);
@@ -103,14 +103,14 @@ async fn main() -> Result<()> {
                     }
                 }
                 cli::AuditSubcommand::Clear => {
-                    let path = PathBuf::from("/var/log/aifw/audit.log");
+                    let path = PathBuf::from("/var/log/fwwai/audit.log");
                     if path.exists() {
                         std::fs::write(&path, "")?;
                         println!("Audit log cleared");
                     }
                 }
                 cli::AuditSubcommand::Verify => {
-                    match aifw::audit::verify_log(&PathBuf::from("/var/log/aifw/audit.log")) {
+                    match fwwai::audit::verify_log(&PathBuf::from("/var/log/fwwai/audit.log")) {
                         Ok(()) => println!("Audit log integrity verified - all lines valid JSON"),
                         Err(e) => println!("Audit log verification failed: {}", e),
                     }

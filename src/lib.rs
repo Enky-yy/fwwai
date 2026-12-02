@@ -1,4 +1,4 @@
-//! AIFW - AI-Powered Firewall Library
+//! FWWAI - AI-Powered Firewall Library
 //!
 //! This library provides the core firewall functionality:
 //! packet capture, feature extraction, detection, guardrails,

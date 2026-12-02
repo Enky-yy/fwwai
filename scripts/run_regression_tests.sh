@@ -1,5 +1,5 @@
 #!/bin/bash
-# AIFW Regression Test Suite
+# FWWAI Regression Test Suite
 # Runs Rust and Python tests, then integration checks
 
 set -euo pipefail
@@ -14,7 +14,7 @@ log_pass() { echo "  [PASS] $1"; PASS=$((PASS + 1)); }
 log_fail() { echo "  [FAIL] $1"; FAIL=$((FAIL + 1)); }
 
 echo "========================================"
-echo "  AIFW Regression Test Suite"
+echo "  FWWAI Regression Test Suite"
 echo "========================================"
 echo ""
 
@@ -72,7 +72,7 @@ fi
 # -------------------------------------------------------
 echo "[5/5] CLI smoke test..."
 cd "$PROJECT_DIR"
-BINARY="./target/release/aifw"
+BINARY="./target/release/fwwai"
 
 if [ ! -x "$BINARY" ]; then
     echo "  Building release binary..."
@@ -81,30 +81,30 @@ fi
 
 # Test --help
 if "$BINARY" --help > /dev/null 2>&1; then
-    log_pass "aifw --help works"
+    log_pass "fwwai --help works"
 else
-    log_fail "aifw --help failed"
+    log_fail "fwwai --help failed"
 fi
 
 # Test start --help
 if "$BINARY" start --help > /dev/null 2>&1; then
-    log_pass "aifw start --help works"
+    log_pass "fwwai start --help works"
 else
-    log_fail "aifw start --help failed"
+    log_fail "fwwai start --help failed"
 fi
 
 # Test config show
 if "$BINARY" config show > /dev/null 2>&1; then
-    log_pass "aifw config show works"
+    log_pass "fwwai config show works"
 else
-    log_fail "aifw config show failed"
+    log_fail "fwwai config show failed"
 fi
 
 # Test status
 if "$BINARY" status > /dev/null 2>&1; then
-    log_pass "aifw status works"
+    log_pass "fwwai status works"
 else
-    log_fail "aifw status failed"
+    log_fail "fwwai status failed"
 fi
 
 # -------------------------------------------------------

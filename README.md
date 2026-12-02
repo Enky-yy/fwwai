@@ -1,4 +1,4 @@
-# AIFW - AI-Powered Firewall
+# FWWAI - AI-Powered Firewall
 
 A CLI-first, Linux server firewall with LLM-powered agentic threat detection and neutralization.
 Built with **Rust** (memory-safe packet handling) + **Python** (LangChain/LangGraph agent with NVIDIA Nemotron LLM).
@@ -27,14 +27,14 @@ Rust Firewall Core          Python Agent (LangChain + LangGraph)
 - **Dry-run mode**: detect without blocking
 - **Kill switch**: emergency drop all new connections
 - **Whitelist/blacklist** management
-- **Audit logging**: JSON lines to `/var/log/aifw/audit.log`
+- **Audit logging**: JSON lines to `/var/log/fwwai/audit.log`
 - **TUI dashboard**: live threat monitor
 - **Fail-closed safety**: if LLM is unreachable, fallback to heuristic-only
 
 ## Project Structure
 
 ```
-aifw/
+fwwai/
 ├── Cargo.toml              # Rust dependencies
 ├── src/
 │   ├── main.rs             # CLI entrypoint
@@ -96,7 +96,7 @@ sudo apt-get install -y libpcap-dev iptables libnetfilter-queue-dev
 ### 2. Build the Rust Firewall
 
 ```bash
-cd aifw
+cd fwwai
 cargo build --release
 ```
 
@@ -117,51 +117,51 @@ bash scripts/run_agent.sh
 
 **Dry-run mode (safe, detect only):**
 ```bash
-sudo ./target/release/aifw start --dry-run --severity medium
+sudo ./target/release/fwwai start --dry-run --severity medium
 ```
 
 **Live mode (block threats):**
 ```bash
-sudo ./target/release/aifw start --severity high
+sudo ./target/release/fwwai start --severity high
 ```
 
 ### 6. CLI Examples
 
 ```bash
 # Start in dry-run mode
-sudo aifw start --dry-run
+sudo fwwai start --dry-run
 
 # Start live blocking at high severity
-sudo aifw start --severity high
+sudo fwwai start --severity high
 
 # Check status
-aifw status
+fwwai status
 
 # Whitelist an IP
-sudo aifw whitelist add 10.0.0.5 --comment "trusted admin"
+sudo fwwai whitelist add 10.0.0.5 --comment "trusted admin"
 
 # Blacklist an IP
-sudo aifw blacklist add 1.2.3.4 --comment "known attacker"
+sudo fwwai blacklist add 1.2.3.4 --comment "known attacker"
 
 # View audit logs
-aifw logs --tail 50
+fwwai logs --tail 50
 
 # Follow logs in real-time
-aifw logs --follow
+fwwai logs --follow
 
 # Launch TUI dashboard
-aifw tui
+fwwai tui
 
 # Emergency kill switch
-sudo aifw kill-switch --enable
-sudo aifw kill-switch --disable
+sudo fwwai kill-switch --enable
+sudo fwwai kill-switch --disable
 
 # Stop the firewall
-sudo aifw stop
+sudo fwwai stop
 
 # Configure LLM model
-aifw config set llm.model llama-3.1-nemotron-70b
-aifw config show
+fwwai config set llm.model llama-3.1-nemotron-70b
+fwwai config show
 ```
 
 ## NVIDIA LLM Models
@@ -176,7 +176,7 @@ Recommended models (via NVIDIA NIM / `build.nvidia.com`):
 
 Set the model in `config/default.yaml` or via:
 ```bash
-aifw config set llm.model llama-3.1-nemotron-70b
+fwwai config set llm.model llama-3.1-nemotron-70b
 ```
 
 ## Safety & Guardrails

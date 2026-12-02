@@ -1,9 +1,9 @@
-use aifw::detection::features::FeatureVector;
-use aifw::detection::heuristics::HeuristicDetector;
-use aifw::detection::scoring::EnsembleScorer;
-use aifw::detection::DetectionResult;
-use aifw::firewall::Severity;
-use aifw::guardrails::{ActionType, Guardrails};
+use fwwai::detection::features::FeatureVector;
+use fwwai::detection::heuristics::HeuristicDetector;
+use fwwai::detection::scoring::EnsembleScorer;
+use fwwai::detection::DetectionResult;
+use fwwai::firewall::Severity;
+use fwwai::guardrails::{ActionType, Guardrails};
 
 fn make_test_features(src_ip: &str, dst_port: u16, payload_entropy: f32, payload_size: usize) -> FeatureVector {
     FeatureVector {
@@ -139,7 +139,7 @@ fn test_ensemble_scoring() {
         is_clean: false,
     };
 
-    let llm = aifw::bridge::LlmVerdict {
+    let llm = fwwai::bridge::LlmVerdict {
         severity: "medium".to_string(),
         confidence: 0.8,
         reason: "suspicious traffic".to_string(),
@@ -307,7 +307,7 @@ fn test_guardrail_prompt_injection_blocks() {
     let mut guardrails = Guardrails::new().unwrap();
 
     let features = make_test_features("1.2.3.4", 8080, 1.0, 100);
-    let state = aifw::firewall::FirewallState::default();
+    let state = fwwai::firewall::FirewallState::default();
 
     // Create a verdict with injection pattern - we simulate by passing a reason with injection
     // The guardrails evaluate function checks the reason string
@@ -350,7 +350,7 @@ fn test_guardrail_protected_ip_blocks() {
         packet_id: 0,
     };
 
-    let state = aifw::firewall::FirewallState::default();
+    let state = fwwai::firewall::FirewallState::default();
 
     // Even with critical severity, localhost should be allowed
     let result = guardrails.evaluate(
@@ -370,7 +370,7 @@ fn test_guardrail_confidence_threshold() {
     let mut guardrails = Guardrails::new().unwrap();
 
     let features = make_test_features("1.2.3.4", 8080, 1.0, 100);
-    let state = aifw::firewall::FirewallState::default();
+    let state = fwwai::firewall::FirewallState::default();
 
     // Low confidence should result in alert only
     let result = guardrails.evaluate(
@@ -389,12 +389,12 @@ fn test_feature_entropy_calculation() {
     // This tests the entropy function indirectly through features
     // Uniform data = 0 entropy
     let uniform = vec![0u8; 100];
-    let entropy = aifw::detection::features::calculate_entropy(&uniform);
+    let entropy = fwwai::detection::features::calculate_entropy(&uniform);
     assert_eq!(entropy, 0.0);
 
     // Max entropy (all bytes equally likely)
     let max_entropy_data: Vec<u8> = (0..=255).collect();
-    let entropy = aifw::detection::features::calculate_entropy(&max_entropy_data);
+    let entropy = fwwai::detection::features::calculate_entropy(&max_entropy_data);
     assert!(entropy > 7.0, "Max entropy should be > 7.0, got {}", entropy);
 }
 

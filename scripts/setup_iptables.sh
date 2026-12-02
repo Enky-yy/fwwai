@@ -1,30 +1,30 @@
 #!/bin/bash
-# Setup iptables NFQUEUE rules for AIFW
+# Setup iptables NFQUEUE rules for FWWAI
 # Run as root
 
 set -e
 
 QUEUE_NUM=1
 
-echo "Setting up AIFW iptables rules..."
+echo "Setting up FWWAI iptables rules..."
 
-# Flush existing AIFW rules
-iptables -D INPUT -j AIFW 2>/dev/null || true
-iptables -D FORWARD -j AIFW 2>/dev/null || true
-iptables -D OUTPUT -j AIFW 2>/dev/null || true
-iptables -F AIFW 2>/dev/null || true
-iptables -X AIFW 2>/dev/null || true
+# Flush existing FWWAI rules
+iptables -D INPUT -j FWWAI 2>/dev/null || true
+iptables -D FORWARD -j FWWAI 2>/dev/null || true
+iptables -D OUTPUT -j FWWAI 2>/dev/null || true
+iptables -F FWWAI 2>/dev/null || true
+iptables -X FWWAI 2>/dev/null || true
 
-# Create AIFW chain
-iptables -N AIFW
+# Create FWWAI chain
+iptables -N FWWAI
 
-# Jump from built-in chains to AIFW
-iptables -A INPUT -j AIFW
-iptables -A FORWARD -j AIFW
-iptables -A OUTPUT -j AIFW
+# Jump from built-in chains to FWWAI
+iptables -A INPUT -j FWWAI
+iptables -A FORWARD -j FWWAI
+iptables -A OUTPUT -j FWWAI
 
 # Send to NFQUEUE
-iptables -A AIFW -j NFQUEUE --queue-num "$QUEUE_NUM" --queue-bypass
+iptables -A FWWAI -j NFQUEUE --queue-num "$QUEUE_NUM" --queue-bypass
 
 echo "iptables rules installed. Queue #$QUEUE_NUM"
-echo "Verify with: iptables -L AIFW -n -v"
+echo "Verify with: iptables -L FWWAI -n -v"

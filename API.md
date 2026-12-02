@@ -1,21 +1,21 @@
-# AIFW API Reference
+# FWWAI API Reference
 
 ## CLI Interface
 
 ### Global Options
 
 ```
-aifw <COMMAND>
+fwwai <COMMAND>
 ```
 
 ### Commands
 
-#### `aifw start`
+#### `fwwai start`
 
 Start the firewall engine with packet inspection and AI detection.
 
 ```
-aifw start [OPTIONS]
+fwwai start [OPTIONS]
 
 Options:
   --dry-run              Detect but do not block (default: false)
@@ -23,78 +23,78 @@ Options:
   --interface <IFACE>    Network interface to monitor (default: all)
 ```
 
-#### `aifw stop`
+#### `fwwai stop`
 
 Stop the firewall engine and flush NFQUEUE rules.
 
 ```
-aifw stop
+fwwai stop
 ```
 
-#### `aifw status`
+#### `fwwai status`
 
 Show current firewall status.
 
 ```
-aifw status
+fwwai status
 ```
 
-#### `aifw whitelist`
+#### `fwwai whitelist`
 
 Manage trusted IPs that are never blocked.
 
 ```
-aifw whitelist add <IP> [--comment <TEXT>]
-aifw whitelist remove <IP>
-aifw whitelist list
+fwwai whitelist add <IP> [--comment <TEXT>]
+fwwai whitelist remove <IP>
+fwwai whitelist list
 ```
 
-#### `aifw blacklist`
+#### `fwwai blacklist`
 
 Manually block IPs.
 
 ```
-aifw blacklist add <IP> [--comment <TEXT>] [--duration <DURATION>]
-aifw blacklist remove <IP>
-aifw blacklist list
+fwwai blacklist add <IP> [--comment <TEXT>] [--duration <DURATION>]
+fwwai blacklist remove <IP>
+fwwai blacklist list
 ```
 
-#### `aifw logs`
+#### `fwwai logs`
 
 View audit logs.
 
 ```
-aifw logs [--follow] [--tail <N>]
+fwwai logs [--follow] [--tail <N>]
 
 Options:
   --follow   Follow new log entries in real-time
   --tail     Number of recent entries to show (default: 50)
 ```
 
-#### `aifw tui`
+#### `fwwai tui`
 
 Launch the terminal UI dashboard.
 
 ```
-aifw tui
+fwwai tui
 ```
 
-#### `aifw kill-switch`
+#### `fwwai kill-switch`
 
 Emergency kill switch - drop all new inbound connections.
 
 ```
-aifw kill-switch --enable|--disable
+fwwai kill-switch --enable|--disable
 ```
 
-#### `aifw config`
+#### `fwwai config`
 
 Manage configuration.
 
 ```
-aifw config set <KEY> <VALUE>
-aifw config get <KEY>
-aifw config show
+fwwai config set <KEY> <VALUE>
+fwwai config get <KEY>
+fwwai config show
 ```
 
 Supported keys:
@@ -105,14 +105,14 @@ Supported keys:
 - `safety.dry_run_default` - Default to dry-run mode (default: true)
 - `safety.require_confirmation_critical` - Confirm critical blocks (default: true)
 
-#### `aifw audit`
+#### `fwwai audit`
 
 Manage audit log.
 
 ```
-aifw audit export <PATH>
-aifw audit clear
-aifw audit verify
+fwwai audit export <PATH>
+fwwai audit clear
+fwwai audit verify
 ```
 
 ---
@@ -121,7 +121,7 @@ aifw audit verify
 
 ### Socket Path
 ```
-/tmp/aifw_agent.sock
+/tmp/fwwai_agent.sock
 ```
 
 ### Protocol
@@ -230,7 +230,7 @@ safety:
   dry_run_default: true
 
 audit:
-  log_path: "/var/log/aifw/audit.log"
+  log_path: "/var/log/fwwai/audit.log"
   max_size_mb: 100
   rotate: true
 ```

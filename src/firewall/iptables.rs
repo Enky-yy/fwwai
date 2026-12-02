@@ -2,20 +2,20 @@ use anyhow::Result;
 use std::process::Command;
 use tracing::{info, warn};
 
-const CHAIN_NAME: &str = "AIFW";
+const CHAIN_NAME: &str = "FWWAI";
 
 /// Set up iptables rules to redirect traffic to NFQUEUE for inspection.
-/// Creates the AIFW chain and jumps INPUT/FORWARD/OUTPUT to it.
+/// Creates the FWWAI chain and jumps INPUT/FORWARD/OUTPUT to it.
 pub fn setup_nfqueue_rules(nfqueue_num: u16, interface: Option<&str>) -> Result<()> {
-    // Create the AIFW chain if it doesn't exist
+    // Create the FWWAI chain if it doesn't exist
     run_iptables(&["-N", CHAIN_NAME])?;
 
-    // Jump from INPUT, FORWARD, OUTPUT to AIFW chain
+    // Jump from INPUT, FORWARD, OUTPUT to FWWAI chain
     for chain in &["INPUT", "FORWARD", "OUTPUT"] {
         let _ = run_iptables(&["-A", chain, "-j", CHAIN_NAME]);
     }
 
-    // In the AIFW chain, send unmatched packets to NFQUEUE
+    // In the FWWAI chain, send unmatched packets to NFQUEUE
     let queue_num_str = nfqueue_num.to_string();
     let mut nfqueue_args = vec![
         "-A", CHAIN_NAME,
@@ -35,22 +35,22 @@ pub fn setup_nfqueue_rules(nfqueue_num: u16, interface: Option<&str>) -> Result<
     Ok(())
 }
 
-/// Flush all AIFW-related iptables rules.
+/// Flush all FWWAI-related iptables rules.
 pub fn flush_nfqueue_rules() -> Result<()> {
     // Remove jumps from built-in chains
     for chain in &["INPUT", "FORWARD", "OUTPUT"] {
         let _ = run_iptables(&["-D", chain, "-j", CHAIN_NAME]);
     }
 
-    // Flush and delete the AIFW chain
+    // Flush and delete the FWWAI chain
     let _ = run_iptables(&["-F", CHAIN_NAME]);
     let _ = run_iptables(&["-X", CHAIN_NAME]);
 
-    info!("iptables AIFW rules flushed.");
+    info!("iptables FWWAI rules flushed.");
     Ok(())
 }
 
-/// Block an IP address by adding a DROP rule in the AIFW chain.
+/// Block an IP address by adding a DROP rule in the FWWAI chain.
 pub fn block_ip(ip: &str, comment: Option<&str>) -> Result<()> {
     let mut args = vec!["-A", CHAIN_NAME, "-s", ip, "-j", "DROP"];
     if let Some(c) = comment {
@@ -83,7 +83,7 @@ pub fn rate_limit_ip(ip: &str, limit: &str) -> Result<()> {
 /// Emergency kill switch: drop all new inbound connections.
 pub fn set_kill_switch(enable: bool) -> Result<()> {
     if enable {
-        // Drop all new connections not in AIFW whitelist
+        // Drop all new connections not in FWWAI whitelist
         run_iptables(&["-A", CHAIN_NAME, "-m", "conntrack", "--ctstate", "NEW", "-j", "DROP"])?;
         info!("KILL SWITCH ENABLED - all new inbound connections dropped.");
     } else {
@@ -96,7 +96,7 @@ pub fn set_kill_switch(enable: bool) -> Result<()> {
 
 /// Whitelist an IP: never block it.
 pub fn whitelist_ip(ip: &str) -> Result<()> {
-    // Insert at top of AIFW chain to accept before any DROP rules
+    // Insert at top of FWWAI chain to accept before any DROP rules
     run_iptables(&["-I", CHAIN_NAME, "1", "-s", ip, "-j", "ACCEPT"])?;
     info!("Whitelisted IP: {}", ip);
     Ok(())
@@ -118,6 +118,6 @@ mod tests {
 
     #[test]
     fn test_chain_name() {
-        assert_eq!(CHAIN_NAME, "AIFW");
+        assert_eq!(CHAIN_NAME, "FWWAI");
     }
 }

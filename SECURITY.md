@@ -1,8 +1,8 @@
-# AIFW Security Model
+# FWWAI Security Model
 
 ## Threat Model
 
-AIFW protects Linux servers from network-based threats including:
+FWWAI protects Linux servers from network-based threats including:
 - Port scanning and reconnaissance
 - Command & Control (C2) beaconing
 - Malware distribution (known-bad ports)
@@ -91,7 +91,7 @@ class FirewallVerdict(BaseModel):
 
 ### 7. Audit Trail
 
-Every security-relevant event is logged as JSON to `/var/log/aifw/audit.log`:
+Every security-relevant event is logged as JSON to `/var/log/fwwai/audit.log`:
 
 ```json
 {
@@ -106,7 +106,7 @@ Every security-relevant event is logged as JSON to `/var/log/aifw/audit.log`:
 }
 ```
 
-Log integrity can be verified with `aifw audit verify` (checks each line is valid JSON).
+Log integrity can be verified with `fwwai audit verify` (checks each line is valid JSON).
 
 ### 8. Dry-Run Mode
 
@@ -120,7 +120,7 @@ Configured via `safety.fail_closed`:
 
 ### 10. Emergency Kill Switch
 
-`aifw kill-switch --enable` drops all new inbound connections immediately. Use during active attacks. Requires manual `--disable` to restore normal operation.
+`fwwai kill-switch --enable` drops all new inbound connections immediately. Use during active attacks. Requires manual `--disable` to restore normal operation.
 
 ## CVE Prevention
 

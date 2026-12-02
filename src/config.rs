@@ -92,7 +92,7 @@ impl Default for AppConfig {
                 dry_run_default: true,
             },
             audit: AuditConfig {
-                log_path: PathBuf::from("/var/log/aifw/audit.log"),
+                log_path: PathBuf::from("/var/log/fwwai/audit.log"),
                 max_size_mb: 100,
                 rotate: true,
             },
@@ -130,7 +130,7 @@ pub async fn set_config_value(key: &str, value: &str) -> Result<()> {
         "safety.dry_run_default" => config.safety.dry_run_default = value.parse()?,
         _ => anyhow::bail!("Unknown config key: {}", key),
     }
-    save_config(&config, std::path::Path::new("aifw.yaml")).await?;
+    save_config(&config, std::path::Path::new("fwwai.yaml")).await?;
     Ok(())
 }
 

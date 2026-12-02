@@ -1,5 +1,5 @@
 [package]
-name = "aifw"
+name = "fwwai"
 version = "0.1.0"
 edition = "2021"
 description = "AI-powered firewall with LLM agentic threat detection and neutralization"

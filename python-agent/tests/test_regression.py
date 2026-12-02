@@ -1,4 +1,4 @@
-"""Regression tests for the AIFW Python agent."""
+"""Regression tests for the FWWAI Python agent."""
 
 import sys
 import os

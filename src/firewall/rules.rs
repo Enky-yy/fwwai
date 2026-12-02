@@ -10,7 +10,7 @@ pub fn whitelist_add(ip: &str, comment: Option<&str>) -> Result<()> {
 /// Remove an IP from the whitelist.
 pub fn whitelist_remove(ip: &str) -> Result<()> {
     let _ = std::process::Command::new("iptables")
-        .args(&["-D", "AIFW", "-s", ip, "-j", "ACCEPT"])
+        .args(&["-D", "FWWAI", "-s", ip, "-j", "ACCEPT"])
         .output();
     Ok(())
 }
@@ -18,7 +18,7 @@ pub fn whitelist_remove(ip: &str) -> Result<()> {
 /// List whitelist entries.
 pub fn whitelist_list() -> Result<()> {
     let output = std::process::Command::new("iptables")
-        .args(&["-L", "AIFW", "-n", "-v", "--line-numbers"])
+        .args(&["-L", "FWWAI", "-n", "-v", "--line-numbers"])
         .output()?;
     let stdout = String::from_utf8_lossy(&output.stdout);
     for line in stdout.lines() {
@@ -44,7 +44,7 @@ pub fn blacklist_remove(ip: &str) -> Result<()> {
 /// List blacklist entries.
 pub fn blacklist_list() -> Result<()> {
     let output = std::process::Command::new("iptables")
-        .args(&["-L", "AIFW", "-n", "-v", "--line-numbers"])
+        .args(&["-L", "FWWAI", "-n", "-v", "--line-numbers"])
         .output()?;
     let stdout = String::from_utf8_lossy(&output.stdout);
     for line in stdout.lines() {
